@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Tui Zero</string>
-    <string name="app_desc">A minimal, privacy-first local music player that skips metadata entirely. What you see is exactly what you name, no hidden tags, no surprises.</string>
+    <string name="app_desc">Music player that skips metadata entirely</string>
     <string name="app_version">%1$s v%2$d</string>
     <string name="app_claims_ads_desc">No Ads</string>
     <string name="app_claims_trackers_desc">No Tracking</string>
