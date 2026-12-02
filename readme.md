@@ -1,5 +1,9 @@
 # Tui Zero
 
+| Home | Visualizer | About |
+| - | - | - |
+| ![Home](./fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Visualizer](./fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![About](./fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) |
+
 A Java port of **Tui**, a minimal, privacy-first local music player that skips metadata entirely.
 
 ## Permissions
