@@ -29,7 +29,7 @@
 
     <string name="label_show_system_bar">Show system bar</string>
     <string name="label_keep_screen_awake">Keep screen awake</string>
-    <string name="label_app_zoom">App Zoom</string>
+    <string name="label_app_zoom">App Zoom (%)</string>
     <string name="label_keep_folder_together">Keep files from the same folder together</string>
     <string name="label_respect_nomedia">Prevent .nomedia folders from being scanned</string>
     <string name="label_audio_formats">Audio formats to scan for</string>
@@ -73,7 +73,7 @@
     <string name="altdescr_delete">Delete</string>
     <string name="altdescr_nav_playlist">Playlist</string>
     <string name="altdescr_nav_visualizer">Visualizer</string>
-
+    <string name="alt_save">Save</string>
 
     <string name="toast_playback_unsupported">Can\'t play \"%1$s\" :: unsupported format</string>
     <string name="toast_unable_open_settings">Unable to open settings</string>

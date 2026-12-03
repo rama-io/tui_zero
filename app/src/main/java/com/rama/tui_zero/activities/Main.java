@@ -162,7 +162,6 @@ public class Main extends BaseActivity {
     @Override
     protected void onPause() {
         handler.removeCallbacks(ticker);
-        settings.flush();
         super.onPause();
     }
 
