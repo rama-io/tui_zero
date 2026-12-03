@@ -37,6 +37,7 @@ import com.rama.tui_zero.objects.Visualizer;
 import com.rama.tui_zero.widgets.WdCheckbox;
 import com.rama.tui_zero.widgets.WdRadio;
 import com.rama.tui_zero.widgets.WdRadioGroup;
+import com.rama.tui_zero.widgets.WdTextbox;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -104,15 +105,10 @@ public class SettingsPage implements Page {
 
     @Override
     public void onHide() {
-        saveZoomFromField();
         if (changed) {
             changed = false;
             host.onLibrarySettingsChanged();
         }
-    }
-
-    public void flush() {
-        saveZoomFromField();
     }
 
     @Override
@@ -242,33 +238,19 @@ public class SettingsPage implements Page {
     }
 
     private void setupZoomSection() {
-        final EditText zoom = root.findViewById(R.id.zoom);
+        final WdTextbox zoom = root.findViewById(R.id.zoom);
         zoom.setText(String.valueOf(ZoomManager.getPercent(activity)));
-        zoom.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_DONE) applyZoom();
-            return false;
+        zoom.setOnSaveListener(value -> {
+            int percent;
+            try {
+                percent = ZoomManager.clamp(Integer.parseInt(value.trim()));
+            } catch (NumberFormatException e) {
+                percent = ZoomManager.getPercent(activity);
+            }
+            prefs.setZoomPercent(percent);
+            zoom.setText(String.valueOf(percent));
+            ZoomManager.apply(activity, activity.findViewById(R.id.root));
         });
-        zoom.setOnFocusChangeListener((v, hasFocus) -> {
-            if (!hasFocus) applyZoom();
-        });
-    }
-
-    private void applyZoom() {
-        saveZoomFromField();
-        host.refreshTheme();
-    }
-
-    private void saveZoomFromField() {
-        EditText zoom = root.findViewById(R.id.zoom);
-        int percent;
-        try {
-            percent = ZoomManager.clamp(Integer.parseInt(zoom.getText().toString().trim()));
-        } catch (NumberFormatException e) {
-            percent = ZoomManager.getPercent(activity);
-        }
-        String normalized = String.valueOf(percent);
-        if (!normalized.equals(zoom.getText().toString())) zoom.setText(normalized);
-        prefs.setZoomPercent(percent);
     }
 
     private void rescan() {
